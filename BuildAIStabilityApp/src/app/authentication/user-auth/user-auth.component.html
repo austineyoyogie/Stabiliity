@@ -1,0 +1,81 @@
+<section *ngIf="(loginState$ | async) as state" [ngSwitch]="state.dataState">
+  <div *ngIf="!state.loginSuccess && !state.isUsingMfa" class="album by-5 text-body-secondary">
+    <div class="container py-5">
+        <div class="pb-5 mb-4 border-bottom">
+            <a class="d-flex align-content-center text-dark text-decoration-none" href="/">
+                <span class="fs-4">Jumbotron Example</span>
+            </a>
+        </div>
+        <div class="login-template bg-light p-4 rounded-3">
+            <div class="mb-3">
+                <h5 class="fs-4" style="text-align: center;"><span class="glyphicon glyphicon-user"></span>Sign in to Store's</h5>
+                <p class="fs-5 m-4" style="text-align: center;">I don't have an account? <a [routerLink]="['/create']"><span class="glyphicon glyphicon-user"></span> Create an Account</a></p>
+            </div>
+            <div *ngIf="state.dataState === DataState.ERROR" class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" style="height: 60px; border-radius: 0;" role="alert">
+                {{ state.error }}
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <form #loginForm="ngForm" (ngSubmit)="login(loginForm)">
+            <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                <input [disabled]="state.dataState === DataState.LOADING" ngModel type="email" id="email" name="email" class="form-control form-control-lg is-invalid" id="email" aria-label="default input email" aria-describedby="email-help">
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input [disabled]="state.dataState === DataState.LOADING" ngModel type="password" id="password" name="password" class="form-control form-control-lg is-invalid" id="password" aria-label="default input password">
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" name="remember" id="remember" aria-label="default input remember">
+                        <label class="form-check-label" for="remember">Remember me</label>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="mb-3" style="float: right;">
+                        <label class="form-check-label" for="forgot-password"><a [routerLink]="['/create']"><span class="glyphicon glyphicon-user"></span>Forgot password?</a></label>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="d-flex justify-content-start mb-4">
+                <button [disabled]="state.dataState === DataState.LOADING || loginForm.invalid || loginForm.pristine" type="submit" class="btn btn-primary btn-lg">
+                <span *ngIf="state.dataState === DataState.LOADING" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <span *ngIf="state.dataState === DataState.LOADING">Loading...</span>
+                <span *ngIf="!(state.dataState === DataState.LOADING)">Log in</span> 
+                </button>
+            </div>
+            </form>
+        </div>
+
+        <div class="pb-5 mb-4 border-bottom">
+            <a class="d-flex align-content-center text-dark text-decoration-none">
+                <span class="fs-4"></span>
+            </a>
+        </div>
+    </div> 
+  </div>
+</section>
+
+<!-- Pleasanton
+Dublin
+Livermore
+Union City
+Hayward
+San Lorenzo
+Fairview
+Castro Valley
+San Leandro
+Alameda
+San Ramon
+Danville
+Walnut Creek
+Concord
+Morgan Hill
+San Martin
+Hollister -->
+
+
+

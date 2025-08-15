@@ -1,0 +1,30 @@
+<div class="header-navigation__bar">
+  <div class="container">
+  <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="javascript:void(0)">Logo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mynavbar">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="javascript:void(0)">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="javascript:void(0)">Link Page 1</a>
+          </li>
+        </ul>
+        <div class="navigation-menu-right__content">
+          <ul class="nav navbar-nav navbar-right-end">
+            <li><a class="nav-link" [routerLink]="['/profile']"><span class="glyphicon glyphicon-user"></span>Profile</a></li>
+            <li><a class="nav-link" [routerLink]="['/admin']"><span class="glyphicon glyphicon-user"></span>Admin</a></li>
+            <li><a class="nav-link" [routerLink]="['/create']"><span class="glyphicon glyphicon-user"></span> Sign Up</a></li>
+            <li><a class="nav-link" [routerLink]="['/signin']"><span class="glyphicon glyphicon-log-in"></span> Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+  </div>
+</div>
